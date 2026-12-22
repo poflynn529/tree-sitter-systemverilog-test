@@ -1,0 +1,36 @@
+============================================
+core/typedef/package_qualified_packed
+============================================
+
+module example;
+    typedef bus_pkg::byte_t [3:0] word_t;
+endmodule
+
+----
+
+(source_file
+  (module_declaration
+    (module_ansi_header
+      (module_keyword)
+      name: (simple_identifier))
+    (data_declaration
+      (type_declaration
+        (data_type
+          (package_scope
+            (simple_identifier))
+          (simple_identifier)
+          (packed_dimension
+            (constant_range
+              (constant_expression
+                (constant_primary
+                  (primary_literal
+                    (integral_number
+                      (decimal_number
+                        (unsigned_number))))))
+              (constant_expression
+                (constant_primary
+                  (primary_literal
+                    (integral_number
+                      (decimal_number
+                        (unsigned_number)))))))))
+        type_name: (simple_identifier)))))
