@@ -1,0 +1,41 @@
+============================================
+core/cast/package_qualified_function_width
+============================================
+
+module example;
+    assign mask = math_pkg::bits_needed(8)'(1);
+endmodule
+
+----
+
+(source_file
+  (module_declaration
+    (module_ansi_header
+      (module_keyword)
+      name: (simple_identifier))
+    (continuous_assign
+      (list_of_net_assignments
+        (net_assignment
+          (net_lvalue
+            (simple_identifier))
+          (expression
+            (primary
+              (cast
+                (casting_type
+                  (tf_call
+                    (package_scope
+                      (simple_identifier))
+                    (simple_identifier)
+                    (list_of_arguments
+                      (expression
+                        (primary
+                          (primary_literal
+                            (integral_number
+                              (decimal_number
+                                (unsigned_number)))))))))
+                (expression
+                  (primary
+                    (primary_literal
+                      (integral_number
+                        (decimal_number
+                          (unsigned_number))))))))))))))
